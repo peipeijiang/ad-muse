@@ -4,7 +4,7 @@ The run has one owner and one canonical file for each kind of decision.
 
 | Artifact | Owner | Purpose | Consumers |
 |---|---|---|---|
-| `reference_videos/<reference-id>/source.*` | `hypit` | Downloaded source with preserved timing | reference analysis |
+| `reference_videos/<reference-id>/source.*` | `yt-dlp` or supplied file | Source with preserved timing and actual format | reference analysis |
 | `reference_videos/<reference-id>/transcript.json` | local ASR | Timed speech evidence | reference analysis, script adaptation |
 | `reference_videos/<reference-id>/boundaries.json` and `frames/` | `hypit` | Candidate cuts and visual evidence | reference analysis |
 | `reference_videos/<reference-id>/reference_analysis.json` | pipeline reference branch | Shot-by-shot audiovisual blueprint | variant allocation, shot planning |
