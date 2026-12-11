@@ -64,16 +64,22 @@ For `omni-flash`, read [model-backends.md](references/model-backends.md) and use
 
 ## Reference-video mode
 
-When the user supplies one or more reference-video links or files, run the reference branch before creative planning. Use the installed `/hypit` skill for downloading and reference understanding, but use its output as a creative specification for the later selected backend. Do not silently replace the deliverable with a Hypit render.
+When the user supplies one or more reference-video links or files, run the reference branch before creative planning. Use `yt-dlp` for supported reference URLs and the installed `/hypit` skill for reference understanding, but use its output as a creative specification for the later selected backend. Do not silently replace the deliverable with a Hypit render.
 
 ### Download and read each reference
 
-For every link, assign a stable `reference_id` in input order. Use `hypit media prepare-fetch` once when needed, then:
+For every link, assign a stable `reference_id` in input order. Check that `yt-dlp` is installed; if missing, stop and ask the user to install it. For a supported URL the user is authorized to access, download one video (not a playlist) into a new reference directory. Preserve the actual extension rather than assuming the result is MP4:
 
 ```bash
-hypit media fetch "<reference-url>" --to reference_videos/<reference-id>/source.mp4 --json
-hypit media probe reference_videos/<reference-id>/source.mp4 --json
-hypit media boundaries reference_videos/<reference-id>/source.mp4 --json
+mkdir -p "reference_videos/<reference-id>"
+yt-dlp --ignore-config --no-playlist --no-overwrites --print 'after_move:filepath' -o 'reference_videos/<reference-id>/source.%(ext)s' -- "<reference-url>"
+```
+
+Use the actual path printed by `yt-dlp` as `source_path`; confirm the download succeeded and the file exists before continuing. Do not bypass login, access controls or platform restrictions. Then inspect the same file:
+
+```bash
+hypit media probe "$source_path" --json
+hypit media boundaries "$source_path" --json
 ```
 
 For a supplied local file, preserve it under the same directory and record the original path. Keep the source URL, local path, duration, dimensions, frame rate and audio presence. A download failure is recorded against that reference; do not substitute a different video or claim it was analyzed.
@@ -168,7 +174,7 @@ Create one run folder per product and batch. Use this layout; do not scatter cop
 run/
 ├── reference_videos/                 # one downloaded source folder per reference
 │   └── reference-01/
-│       ├── source.mp4
+│       ├── source.<ext>              # actual downloaded or supplied format
 │       ├── transcript.json           # only when source speech fidelity matters
 │       ├── boundaries.json
 │       ├── frames/

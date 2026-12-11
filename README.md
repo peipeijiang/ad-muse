@@ -141,9 +141,9 @@ $ad-muse 用这个 1688 链接做 5 条墨西哥西语视频，15 秒，9:16，7
 | `writing-video-prompts` | 与模型无关的动作和物理草稿 | [SupercmoHQ/superCMO-skills](https://github.com/SupercmoHQ/superCMO-skills) |
 | `minimax-h3-*`（6 个） | H3 路由、参考/文本/首尾帧/多镜头提示词与审查 | [unknowlei/minimax-h3-opencode-skills](https://github.com/unknowlei/minimax-h3-opencode-skills) |
 | `h3-prompt-writing` | H3 官方提示词语法 | [MiniMax-AI/MiniMax-H3](https://github.com/MiniMax-AI/MiniMax-H3) |
-| `hypit` | 参考视频下载与解析 | [hypit-ai/hypit](https://github.com/hypit-ai/hypit) |
+| `hypit` | 参考视频解析 | [hypit-ai/hypit](https://github.com/hypit-ai/hypit) |
 
-本地工具只检测不安装：`git`、`ffmpeg`、`ffprobe` 必需；`hypit` CLI 用于参考视频模式（`npm install -g @hypit/hypit`）；Whisper 需要能 `import whisper` 的 Python 和已缓存的权重。加 `--verify-asr-hash` 可校验 large-v3-turbo 的官方 SHA-256，加 `--json` 输出机器可读结果。
+本地工具只检测不安装：`git`、`ffmpeg`、`ffprobe` 必需；`hypit` CLI 用于参考视频分析（`npm install -g @hypit/hypit`）；从链接下载参考视频需要 `yt-dlp`，本地视频不需要；Whisper 需要能 `import whisper` 的 Python 和已缓存的权重。加 `--verify-asr-hash` 可校验 large-v3-turbo 的官方 SHA-256，加 `--json` 输出机器可读结果。
 
 ## 许可
 

@@ -127,7 +127,7 @@
     },
     {
       "name": "hypit",
-      "role": "Reference-video download, probe, boundaries and frames",
+      "role": "Reference-video analysis, probe, boundaries and frames",
       "source": {
         "type": "github",
         "github": "hypit-ai/hypit",
@@ -153,9 +153,14 @@
       "purpose": "Technical QC"
     },
     {
+      "name": "yt-dlp",
+      "required": false,
+      "purpose": "Download supported reference-video URLs"
+    },
+    {
       "name": "hypit",
       "required": false,
-      "purpose": "Reference-video mode",
+      "purpose": "Reference-video analysis",
       "install_hint": "npm install -g @hypit/hypit"
     }
   ],

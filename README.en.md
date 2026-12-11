@@ -141,9 +141,9 @@ Both backends share the same shot table, product brief and references; only the 
 | `writing-video-prompts` | Model-neutral action and physics draft | [SupercmoHQ/superCMO-skills](https://github.com/SupercmoHQ/superCMO-skills) |
 | `minimax-h3-*` (6) | H3 routing, reference/text/first-last-frame/multishot prompts and review | [unknowlei/minimax-h3-opencode-skills](https://github.com/unknowlei/minimax-h3-opencode-skills) |
 | `h3-prompt-writing` | Official H3 prompt grammar | [MiniMax-AI/MiniMax-H3](https://github.com/MiniMax-AI/MiniMax-H3) |
-| `hypit` | Reference-video download and analysis | [hypit-ai/hypit](https://github.com/hypit-ai/hypit) |
+| `hypit` | Reference-video analysis | [hypit-ai/hypit](https://github.com/hypit-ai/hypit) |
 
-Local tools are checked, never installed: `git`, `ffmpeg` and `ffprobe` are required; the `hypit` CLI is used in reference-video mode (`npm install -g @hypit/hypit`); Whisper needs a Python that can `import whisper` and cached weights. Add `--verify-asr-hash` to check the official large-v3-turbo SHA-256, or `--json` for machine-readable output.
+Local tools are checked, never installed: `git`, `ffmpeg` and `ffprobe` are required; the `hypit` CLI is used for reference-video analysis (`npm install -g @hypit/hypit`); downloading a reference URL requires `yt-dlp`, while local files do not; Whisper needs a Python that can `import whisper` and cached weights. Add `--verify-asr-hash` to check the official large-v3-turbo SHA-256, or `--json` for machine-readable output.
 
 ## License
 
